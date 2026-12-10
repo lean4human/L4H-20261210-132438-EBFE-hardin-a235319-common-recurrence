@@ -24,6 +24,30 @@
           "value": "该猜想为整张计数表确定同一条带符号的递推。固定任一正下标后，沿另一方向的前十八项计数决定后续各项。"
         }
       },
+      "review": {
+        "boundary_cases": "With starting index one, the varying-axis window is 1 through 19 and the lag-18 term uses index 1. A fixed coordinate of one is allowed by the same strict positivity hypothesis.",
+        "correspondence": {
+          "conclusion": "For each positive pair, the two equalities use one signed list of eighteen multipliers. The first advances the row index at fixed column and the second advances the column index at fixed row.",
+          "correspondence": "The lag-j term in each manuscript sum has offset 18 minus j on the varying index. The frozen Lean target expands both sums term by term over ℤ and conjoins the resulting equations.",
+          "definitions": "The target uses functions on a finite indexed product for the arrays and Nat.card of the legal subtype for the count. Each local test takes the absolute value after subtracting the two integer diagonal sums.",
+          "hypotheses": "Both base indices are positive naturals. Each contiguous two-by-two block uses entries from zero through six, and the absolute difference of the diagonal sums equals seven.",
+          "reviewer": "site-review-f8JpXL1DoCZT5SaQg22kNEEabuwWboaaccL4Y6TAEdc",
+          "scope": "This comparison covers the full two-axis recurrence stated in A235319. The recorded alphabet comparison and the first-column order-six identity have their own source locations.",
+          "source_statement": "A235319 revision 9 gives the literal count in NAME and proposes a common order-18 law for all rows and columns in FORMULA. A235317 revision 7 supplies the signed law of column six."
+        },
+        "dependencies": "The target imports Mathlib and defines its literal cardinality within the file. The proposed proof references the pinned TrureTuring theorem. The submission is subject to server elaboration and topic CI.",
+        "domains": "The quantified indices are natural numbers with strict lower bound zero. Cells take one of seven values, cardinalities are natural numbers, and recurrence arithmetic is over the integers.",
+        "evidence": {
+          "audit_sha256": "c6e4465b1d83fb7b1e2328ebb3ea7f1f0b4af22c8be6dd4823955c22adb4bdca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "264f88be08062c1d240e1c83684d76b9d8bc62b0c4dae03381b8fad009c5c835"
+        },
+        "nonvacuity": "The positive domain includes (1,1), where the source table gives count 112. A legal grid of any positive size can be formed by putting 0 on even-parity cells and 3 or 4 on odd-parity cells according to row parity.",
+        "preparer": "site-publication-3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
+        "reviewer": "site-review-f8JpXL1DoCZT5SaQg22kNEEabuwWboaaccL4Y6TAEdc",
+        "source_sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6",
+        "target_digest": "15bb634b7162e33f0d7eca11eada4d71bc4fc15a083a1bbca31af6f4604cc112"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
         "sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "15bb634b7162e33f0d7eca11eada4d71bc4fc15a083a1bbca31af6f4604cc112"
     }
   }
