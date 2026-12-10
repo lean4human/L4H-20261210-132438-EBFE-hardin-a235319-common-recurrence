@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When n and k are one, both factors of the position type have two elements, so the grid is exactly two by two.",
+      "clause": "array-shape-and-alphabet",
+      "conclusion": "The grid type represents all indexed arrays of the stated shape and alphabet before the local filter is imposed.",
+      "definitions": "The product of Fin (n + 1) and Fin (k + 1) is the set of positions. At M = 6, Fin (M + 1) has the seven values 0 through 6.",
+      "dependencies": "The grid abbreviation uses finite ordinal types, products, and ordinary function types from the imported Lean library.",
+      "hypotheses": "The recurrence specializes the grid parameter to M = 6 and requires n and k to be positive.",
+      "nonvacuity": "For each shape the all-zero function is a grid. A legal grid is obtained by placing 0 on even-parity cells and using 3 or 4 on odd-parity cells according to row parity.",
+      "quantifiers": "Each choice of positive naturals n and k determines a grid over every row and column position.",
+      "scope_and_credit": "Hardin specifies these dimensions and this alphabet in A235319 NAME. The separate alphabet comparison appears in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last anchor uses rows n − 1 and n and columns k − 1 and k. For n = k = 1 the predicate evaluates the sole block.",
+      "clause": "local-diagonal-condition",
+      "conclusion": "The integer difference has natural absolute value 7, so both possible signs for the difference are allowed.",
+      "definitions": "The castSucc and succ indices select consecutive rows and columns. The terms are the top-left plus bottom-right entries minus the top-right plus bottom-left entries.",
+      "dependencies": "Fin.castSucc and Fin.succ provide the adjacent positions. Integer addition and subtraction precede Int.natAbs.",
+      "hypotheses": "Entries lie in 0 through 6, and the stress parameter is specialized to the natural number 7 in the target.",
+      "nonvacuity": "Using a = d = 0, b = 3 and c = 4 gives difference −7. In every shape, odd-parity cells can take 3 and 4 according to row parity and even-parity cells can take 0.",
+      "quantifiers": "For every top-left anchor in Fin n × Fin k, the equation is imposed on the four entries of that block.",
+      "scope_and_credit": "This is the diagonal condition in the NAME of A235319 and A235317. The A235319 displayed examples allow both signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original table includes the two-by-two count T(1,1) = 112. At this pair the subtype uses one block constraint.",
+      "clause": "indexed-count",
+      "conclusion": "Each legal arrangement contributes once to the natural cardinality, as required by the manuscript.",
+      "definitions": "Nat.card measures the subtype consisting of a grid and its proof of legality. Grid values are determined by their indexed entries.",
+      "dependencies": "The count uses the finite grid type, the legality predicate and Nat.card. Each recurrence term casts that natural count into the integers.",
+      "hypotheses": "The counted subtype uses M = 6 and S = 7 wherever it appears in either recurrence identity.",
+      "nonvacuity": "The two-by-two matrix with diagonal entries 0 and off-diagonal entries 3 and 4 belongs to the subtype.",
+      "quantifiers": "At each dimension pair the count ranges over every function on the finite index product that satisfies the block predicate.",
+      "scope_and_credit": "The literal count comes from Hardin’s A235319 NAME. TrureTuring uses the same literal subtype in the definition C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both implications admit n = 1 and k = 1. At that pair each identity begins with the first full window ending at 19.",
+      "clause": "positive-pairs-and-conjunction",
+      "conclusion": "For every positive pair the first equality advances n and the second equality advances k, both with the signed coefficients.",
+      "definitions": "The same T(n,k), represented by hardinA235319Count 6 7, is used in both halves of the conjunction.",
+      "dependencies": "The quantification uses natural numbers and the conjunction uses two integer equalities over casts of the same count.",
+      "hypotheses": "The two hypotheses are 0 < n and 0 < k. All occurrences of either varying index are shifted by a nonnegative offset.",
+      "nonvacuity": "The positive pair n = k = 1 satisfies both hypotheses, and the table gives a positive initial count for that pair.",
+      "quantifiers": "Two universal natural indices are followed by a separate strict positivity hypothesis for each, and the pair of equations is a conjunction.",
+      "scope_and_credit": "A235319 FORMULA proposes the common law for all rows and columns. The first-column order-six formula is a separate assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case with fixed index one is included in each direction. The index one remains on the right when its own axis starts advancing.",
+      "clause": "integer-and-index-conventions",
+      "conclusion": "The first term being computed uses index 19 on the varying axis. It uses the eighteen earlier indices 18 down to 1.",
+      "definitions": "The natural count is cast to ℤ before multiplication, addition and subtraction in each expanded equality.",
+      "dependencies": "The positivity bounds use ℕ, and the count casts in all terms place the two equalities in ℤ.",
+      "hypotheses": "A235319 and A235317 give offset 1,1. The shifted base n or k is assumed strictly positive, as in both manuscript languages.",
+      "nonvacuity": "The substitutions n = 1 and k = 1 give first windows in the two integer equalities with defined counts at every index used.",
+      "quantifiers": "The quantifier admits every base index from one onward and every fixed index from one onward on each axis.",
+      "scope_and_credit": "The initial-window convention follows from Hardin’s offsets and the lag-18 formula in A235317.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first multiplier is +4 at lag 1. The last multiplier is −2073600 at lag 18 and acts on T at the base index.",
+      "clause": "signed-lag-coefficients",
+      "conclusion": "Comparing the signed multipliers in order with A235317 FORMULA yields the same eighteen values in each expanded equality.",
+      "definitions": "The tuple indexes coefficients by lag. For j = 1 the argument is base plus 17, and for j = 18 it is the base itself.",
+      "dependencies": "The displayed finite sums are expanded using integer numerals, products, and additions or subtractions of the cast counts.",
+      "hypotheses": "The dimensions and stress stay fixed except for the designated varying index. Coefficient arithmetic is signed integer arithmetic.",
+      "nonvacuity": "For base index one the eighteen multipliers apply to terms at indices 18 down to 1, with a defined indexed count for every term.",
+      "quantifiers": "The same ordered list of eighteen coefficients applies to every allowed base pair in both recurrences.",
+      "scope_and_credit": "Hardin supplies the signed row in A235317 for column six. A235319 proposes that this law is common to the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the equation computes the count at first index 19. The fixed second index may also be one.",
+      "clause": "first-index-recurrence",
+      "conclusion": "The first Lean conjunct gives the displayed equality with first indices n+17 down to n and a constant second index k.",
+      "definitions": "T(n+18,k) is the same literal count as each term of the sum, evaluated at the first index advanced by eighteen.",
+      "dependencies": "Each term uses the same count definition and an integer cast. The fixed upstream theorem provides this conjunct directly.",
+      "hypotheses": "The assumptions require positive n and k and retain alphabet 0 through 6 and stress 7 for the entire column.",
+      "nonvacuity": "Taking n = 1 and k = 1 gives the first column’s initial recurrence instance, with T(1,1) among the earlier terms.",
+      "quantifiers": "For each positive n and k, the first equality applies while k is fixed and n is the base of the varying first index.",
+      "scope_and_credit": "A235319 FORMULA proposes the common column law and includes k = 1. A235317 gives the coefficient law on column six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the equation computes the count at second index 19. The fixed first index may also be one.",
+      "clause": "second-index-recurrence",
+      "conclusion": "The second Lean conjunct gives the displayed equality with second indices k+17 down to k and a constant first index n.",
+      "definitions": "T(n,k+18) is the literal count with the second index advanced by eighteen. All other terms use the same count definition.",
+      "dependencies": "Each term uses the same count definition and an integer cast. The fixed upstream theorem obtains this conjunct by transposition.",
+      "hypotheses": "The assumptions require positive n and k with the same alphabet and stress for every entry of the fixed row.",
+      "nonvacuity": "Taking n = 1 and k = 1 gives the first row’s initial recurrence instance, with T(1,1) among the earlier terms.",
+      "quantifiers": "For each positive n and k, the second equality applies while n is fixed and k is the base of the varying second index.",
+      "scope_and_credit": "The all-rows wording is in Hardin’s A235319 FORMULA. The positive proof of both directions is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "264f88be08062c1d240e1c83684d76b9d8bc62b0c4dae03381b8fad009c5c835",
+  "repository": "lean4human/L4H-20261210-132438-EBFE-hardin-a235319-common-recurrence",
+  "reviewer_operation": "site-review-f8JpXL1DoCZT5SaQg22kNEEabuwWboaaccL4Y6TAEdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A235319 NAME and OFFSET give the array definition and positive indexing. Its FORMULA explicitly proposes the same order-18 recurrence for every row and column. A235317 FORMULA specifies all eighteen signed lags for column six. The frozen manuscript and Lean cover the literal count, the local stress condition, both positive indices, signed integer arithmetic and both equalities beginning with the first full window. The A235319 COMMENTS alphabet comparison and the first-column order-six law are separately located. Hardin is credited for the conjecture and coefficients, and the later proof is credited to the TrureTuring contributors.",
+  "source_digest": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5,6\\}$",
+      "id": "array-shape-and-alphabet",
+      "lean_fragment": "abbrev HardinA235319Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=7$.",
+      "id": "local-diagonal-condition",
+      "lean_fragment": "def hardinA235319Legal {M n k : ℕ} (S : ℕ) (a : HardinA235319Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each indexed array is counted individually.",
+      "id": "indexed-count",
+      "lean_fragment": "noncomputable def hardinA235319Count (M S n k : ℕ) : ℕ := Nat.card {a : HardinA235319Grid M n k // hardinA235319Legal S a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every pair of positive integers $n,k$, both identities hold.",
+      "id": "positive-pairs-and-conjunction",
+      "lean_fragment": "  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ((hardinA235319Count 6 7 (n + 18) k : ℤ) =\n      4 * (hardinA235319Count 6 7 (n + 17) k : ℤ) + 47 * (hardinA235319Count 6 7 (n + 16) k : ℤ) - 200 * (hardinA235319Count 6 7 (n + 15) k : ℤ)\n      - 901 * (hardinA235319Count 6 7 (n + 14) k : ℤ) + 4204 * (hardinA235319Count 6 7 (n + 13) k : ℤ) + 8957 * (hardinA235319Count 6 7 (n + 12) k : ℤ)\n      - 48440 * (hardinA235319Count 6 7 (n + 11) k : ℤ) - 47194 * (hardinA235319Count 6 7 (n + 10) k : ℤ) + 334096 * (hardinA235319Count 6 7 (n + 9) k : ℤ)\n      + 101948 * (hardinA235319Count 6 7 (n + 8) k : ℤ) - 1410080 * (hardinA235319Count 6 7 (n + 7) k : ℤ) + 170136 * (hardinA235319Count 6 7 (n + 6) k : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 (n + 5) k : ℤ) - 1446912 * (hardinA235319Count 6 7 (n + 4) k : ℤ) - 4861440 * (hardinA235319Count 6 7 (n + 3) k : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 (n + 2) k : ℤ) + 2764800 * (hardinA235319Count 6 7 (n + 1) k : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ)) ∧\n    ((hardinA235319Count 6 7 n (k + 18) : ℤ) =\n      4 * (hardinA235319Count 6 7 n (k + 17) : ℤ) + 47 * (hardinA235319Count 6 7 n (k + 16) : ℤ) - 200 * (hardinA235319Count 6 7 n (k + 15) : ℤ)\n      - 901 * (hardinA235319Count 6 7 n (k + 14) : ℤ) + 4204 * (hardinA235319Count 6 7 n (k + 13) : ℤ) + 8957 * (hardinA235319Count 6 7 n (k + 12) : ℤ)\n      - 48440 * (hardinA235319Count 6 7 n (k + 11) : ℤ) - 47194 * (hardinA235319Count 6 7 n (k + 10) : ℤ) + 334096 * (hardinA235319Count 6 7 n (k + 9) : ℤ)\n      + 101948 * (hardinA235319Count 6 7 n (k + 8) : ℤ) - 1410080 * (hardinA235319Count 6 7 n (k + 7) : ℤ) + 170136 * (hardinA235319Count 6 7 n (k + 6) : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 n (k + 5) : ℤ) - 1446912 * (hardinA235319Count 6 7 n (k + 4) : ℤ) - 4861440 * (hardinA235319Count 6 7 n (k + 3) : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 n (k + 2) : ℤ) + 2764800 * (hardinA235319Count 6 7 n (k + 1) : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both indices start at $1$. The signed identities are evaluated over the integers, with the first full recurrence window using indices $1$ through $19$ in each direction. The fixed index may be $1$.",
+      "id": "integer-and-index-conventions",
+      "lean_fragment": "  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ((hardinA235319Count 6 7 (n + 18) k : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n(c_1,\\ldots,c_{18})={}&(4,47,-200,-901,4204,8957,\\\\\n&-48440,-47194,334096,101948,-1410080,170136,\\\\\n&3549696,-1446912,-4861440,2954880,2764800,-2073600).\n\\end{aligned}\n$$",
+      "id": "signed-lag-coefficients",
+      "lean_fragment": "    ((hardinA235319Count 6 7 (n + 18) k : ℤ) =\n      4 * (hardinA235319Count 6 7 (n + 17) k : ℤ) + 47 * (hardinA235319Count 6 7 (n + 16) k : ℤ) - 200 * (hardinA235319Count 6 7 (n + 15) k : ℤ)\n      - 901 * (hardinA235319Count 6 7 (n + 14) k : ℤ) + 4204 * (hardinA235319Count 6 7 (n + 13) k : ℤ) + 8957 * (hardinA235319Count 6 7 (n + 12) k : ℤ)\n      - 48440 * (hardinA235319Count 6 7 (n + 11) k : ℤ) - 47194 * (hardinA235319Count 6 7 (n + 10) k : ℤ) + 334096 * (hardinA235319Count 6 7 (n + 9) k : ℤ)\n      + 101948 * (hardinA235319Count 6 7 (n + 8) k : ℤ) - 1410080 * (hardinA235319Count 6 7 (n + 7) k : ℤ) + 170136 * (hardinA235319Count 6 7 (n + 6) k : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 (n + 5) k : ℤ) - 1446912 * (hardinA235319Count 6 7 (n + 4) k : ℤ) - 4861440 * (hardinA235319Count 6 7 (n + 3) k : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 (n + 2) k : ℤ) + 2764800 * (hardinA235319Count 6 7 (n + 1) k : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ)) ∧\n    ((hardinA235319Count 6 7 n (k + 18) : ℤ) =\n      4 * (hardinA235319Count 6 7 n (k + 17) : ℤ) + 47 * (hardinA235319Count 6 7 n (k + 16) : ℤ) - 200 * (hardinA235319Count 6 7 n (k + 15) : ℤ)\n      - 901 * (hardinA235319Count 6 7 n (k + 14) : ℤ) + 4204 * (hardinA235319Count 6 7 n (k + 13) : ℤ) + 8957 * (hardinA235319Count 6 7 n (k + 12) : ℤ)\n      - 48440 * (hardinA235319Count 6 7 n (k + 11) : ℤ) - 47194 * (hardinA235319Count 6 7 n (k + 10) : ℤ) + 334096 * (hardinA235319Count 6 7 n (k + 9) : ℤ)\n      + 101948 * (hardinA235319Count 6 7 n (k + 8) : ℤ) - 1410080 * (hardinA235319Count 6 7 n (k + 7) : ℤ) + 170136 * (hardinA235319Count 6 7 n (k + 6) : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 n (k + 5) : ℤ) - 1446912 * (hardinA235319Count 6 7 n (k + 4) : ℤ) - 4861440 * (hardinA235319Count 6 7 n (k + 3) : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 n (k + 2) : ℤ) + 2764800 * (hardinA235319Count 6 7 n (k + 1) : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+18,k)&=\\sum_{j=1}^{18} c_j T(n+18-j,k),\\\\",
+      "id": "first-index-recurrence",
+      "lean_fragment": "    ((hardinA235319Count 6 7 (n + 18) k : ℤ) =\n      4 * (hardinA235319Count 6 7 (n + 17) k : ℤ) + 47 * (hardinA235319Count 6 7 (n + 16) k : ℤ) - 200 * (hardinA235319Count 6 7 (n + 15) k : ℤ)\n      - 901 * (hardinA235319Count 6 7 (n + 14) k : ℤ) + 4204 * (hardinA235319Count 6 7 (n + 13) k : ℤ) + 8957 * (hardinA235319Count 6 7 (n + 12) k : ℤ)\n      - 48440 * (hardinA235319Count 6 7 (n + 11) k : ℤ) - 47194 * (hardinA235319Count 6 7 (n + 10) k : ℤ) + 334096 * (hardinA235319Count 6 7 (n + 9) k : ℤ)\n      + 101948 * (hardinA235319Count 6 7 (n + 8) k : ℤ) - 1410080 * (hardinA235319Count 6 7 (n + 7) k : ℤ) + 170136 * (hardinA235319Count 6 7 (n + 6) k : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 (n + 5) k : ℤ) - 1446912 * (hardinA235319Count 6 7 (n + 4) k : ℤ) - 4861440 * (hardinA235319Count 6 7 (n + 3) k : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 (n + 2) k : ℤ) + 2764800 * (hardinA235319Count 6 7 (n + 1) k : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k+18)&=\\sum_{j=1}^{18} c_j T(n,k+18-j).",
+      "id": "second-index-recurrence",
+      "lean_fragment": "    ((hardinA235319Count 6 7 n (k + 18) : ℤ) =\n      4 * (hardinA235319Count 6 7 n (k + 17) : ℤ) + 47 * (hardinA235319Count 6 7 n (k + 16) : ℤ) - 200 * (hardinA235319Count 6 7 n (k + 15) : ℤ)\n      - 901 * (hardinA235319Count 6 7 n (k + 14) : ℤ) + 4204 * (hardinA235319Count 6 7 n (k + 13) : ℤ) + 8957 * (hardinA235319Count 6 7 n (k + 12) : ℤ)\n      - 48440 * (hardinA235319Count 6 7 n (k + 11) : ℤ) - 47194 * (hardinA235319Count 6 7 n (k + 10) : ℤ) + 334096 * (hardinA235319Count 6 7 n (k + 9) : ℤ)\n      + 101948 * (hardinA235319Count 6 7 n (k + 8) : ℤ) - 1410080 * (hardinA235319Count 6 7 n (k + 7) : ℤ) + 170136 * (hardinA235319Count 6 7 n (k + 6) : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 n (k + 5) : ℤ) - 1446912 * (hardinA235319Count 6 7 n (k + 4) : ℤ) - 4861440 * (hardinA235319Count 6 7 n (k + 3) : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 n (k + 2) : ℤ) + 2764800 * (hardinA235319Count 6 7 n (k + 1) : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both directions as integer identities for the literal counts. On any fixed positive row or column the first eighteen counts determine all later counts along that direction.",
+      "credit": "R. H. Hardin recorded the all-axes conjecture in OEIS A235319 and the coefficients in A235317. The fixed TrureTuring declaration a235319_all_rows_and_columns proves the claim in both directions.",
+      "motivation": "The table counts indexed arrays subject to a fixed diagonal difference in every contiguous block. Hardin observed a shared recurrence on several columns and proposed the same law on every row and column.",
+      "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5,6\\}$ such that every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=7$.\n\nThe signed lag coefficients are\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{18})={}&(4,47,-200,-901,4204,8957,\\\\\n&-48440,-47194,334096,101948,-1410080,170136,\\\\\n&3549696,-1446912,-4861440,2954880,2764800,-2073600).\n\\end{aligned}\n$$\n\nProve that for every pair of positive integers $n,k$, both identities hold.\n\n$$\n\\begin{aligned}\nT(n+18,k)&=\\sum_{j=1}^{18} c_j T(n+18-j,k),\\\\\nT(n,k+18)&=\\sum_{j=1}^{18} c_j T(n,k+18-j).\n\\end{aligned}\n$$",
+      "title": "Hardin’s common order-18 recurrence conjecture for OEIS A235319"
+    },
+    "zh": {
+      "contribution": "Lean 目标把两个方向写成对逐项计数的整数等式。固定任一正下标后，沿另一方向的前十八项确定其后的计数。",
+      "credit": "R. H. Hardin 在 OEIS A235319 记载行列共用递推的猜想，并在 A235317 给出系数。TrureTuring 的固定声明 a235319_all_rows_and_columns 证明了两个方向。",
+      "motivation": "这张表按连续二乘二子块的对角线和之差来计数带下标的数组。Hardin 在若干列中观察到同一递推，并猜测它适用于所有行和列。",
+      "statement": "对正整数 $n,k$，令 $T(n,k)$ 为元素取自 $\\{0,1,2,3,4,5,6\\}$ 的带下标 $(n+1)\\times(k+1)$ 数组的个数，要求每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=7$。\n\n带符号的递推系数按滞后量排列如下。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{18})={}&(4,47,-200,-901,4204,8957,\\\\\n&-48440,-47194,334096,101948,-1410080,170136,\\\\\n&3549696,-1446912,-4861440,2954880,2764800,-2073600).\n\\end{aligned}\n$$\n\n证明对任意一对正整数 $n,k$，下列两个等式同时成立。\n\n$$\n\\begin{aligned}\nT(n+18,k)&=\\sum_{j=1}^{18} c_j T(n+18-j,k),\\\\\nT(n,k+18)&=\\sum_{j=1}^{18} c_j T(n,k+18-j).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于 OEIS A235319 行列共用十八阶递推的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132438-EBFE-hardin-a235319-common-recurrence",
+  "review_scope": {
+    "boundary_cases": "With starting index one, the varying-axis window is 1 through 19 and the lag-18 term uses index 1. A fixed coordinate of one is allowed by the same strict positivity hypothesis.",
+    "correspondence": {
+      "conclusion": "For each positive pair, the two equalities use one signed list of eighteen multipliers. The first advances the row index at fixed column and the second advances the column index at fixed row.",
+      "correspondence": "The lag-j term in each manuscript sum has offset 18 minus j on the varying index. The frozen Lean target expands both sums term by term over ℤ and conjoins the resulting equations.",
+      "definitions": "The target uses functions on a finite indexed product for the arrays and Nat.card of the legal subtype for the count. Each local test takes the absolute value after subtracting the two integer diagonal sums.",
+      "hypotheses": "Both base indices are positive naturals. Each contiguous two-by-two block uses entries from zero through six, and the absolute difference of the diagonal sums equals seven.",
+      "reviewer": "site-review-f8JpXL1DoCZT5SaQg22kNEEabuwWboaaccL4Y6TAEdc",
+      "scope": "This comparison covers the full two-axis recurrence stated in A235319. The recorded alphabet comparison and the first-column order-six identity have their own source locations.",
+      "source_statement": "A235319 revision 9 gives the literal count in NAME and proposes a common order-18 law for all rows and columns in FORMULA. A235317 revision 7 supplies the signed law of column six."
+    },
+    "dependencies": "The target imports Mathlib and defines its literal cardinality within the file. The proposed proof references the pinned TrureTuring theorem. The submission is subject to server elaboration and topic CI.",
+    "domains": "The quantified indices are natural numbers with strict lower bound zero. Cells take one of seven values, cardinalities are natural numbers, and recurrence arithmetic is over the integers.",
+    "nonvacuity": "The positive domain includes (1,1), where the source table gives count 112. A legal grid of any positive size can be formed by putting 0 on even-parity cells and 3 or 4 on odd-parity cells according to row parity.",
+    "preparer": "site-publication-3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
+    "reviewer": "site-review-f8JpXL1DoCZT5SaQg22kNEEabuwWboaaccL4Y6TAEdc",
+    "source_sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6",
+    "target_digest": "15bb634b7162e33f0d7eca11eada4d71bc4fc15a083a1bbca31af6f4604cc112"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235319 (bibkey hardin2014a235319), revision #9 (June 18, 2022), %N at line 5, %F at lines 19 and 21, and %O at line 29. The opening FORMULA says “apparently all rows and columns satisfy the same order 18 recurrence”. The signed coefficients are in A235317, revision #7, %F at line 8.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the common recurrence as empirical in A235319 and the signed coefficient list for column 6 in A235317. The cited fixed TrureTuring theorem proves the full common recurrence in both directions for all positive indices. The earliest date of the conjectural wording is unverified. The entry is dated January 5, 2014, and revision #9 attests the wording on June 18, 2022.",
+    "revision": "3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
+    "sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6"
+  },
+  "source_digest": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6",
+  "sources": {
+    "README.md": {
+      "sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA235319Grid (M n k : ℕ) := Fin (n + 1) × Fin (k + 1) → Fin (M + 1)\n\ndef hardinA235319Legal {M n k : ℕ} (S : ℕ) (a : HardinA235319Grid M n k) : Prop :=\n  ∀ (r : Fin n) (c : Fin k),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = S\n\nnoncomputable def hardinA235319Count (M S n k : ℕ) : ℕ := Nat.card {a : HardinA235319Grid M n k // hardinA235319Legal S a}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ((hardinA235319Count 6 7 (n + 18) k : ℤ) =\n      4 * (hardinA235319Count 6 7 (n + 17) k : ℤ) + 47 * (hardinA235319Count 6 7 (n + 16) k : ℤ) - 200 * (hardinA235319Count 6 7 (n + 15) k : ℤ)\n      - 901 * (hardinA235319Count 6 7 (n + 14) k : ℤ) + 4204 * (hardinA235319Count 6 7 (n + 13) k : ℤ) + 8957 * (hardinA235319Count 6 7 (n + 12) k : ℤ)\n      - 48440 * (hardinA235319Count 6 7 (n + 11) k : ℤ) - 47194 * (hardinA235319Count 6 7 (n + 10) k : ℤ) + 334096 * (hardinA235319Count 6 7 (n + 9) k : ℤ)\n      + 101948 * (hardinA235319Count 6 7 (n + 8) k : ℤ) - 1410080 * (hardinA235319Count 6 7 (n + 7) k : ℤ) + 170136 * (hardinA235319Count 6 7 (n + 6) k : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 (n + 5) k : ℤ) - 1446912 * (hardinA235319Count 6 7 (n + 4) k : ℤ) - 4861440 * (hardinA235319Count 6 7 (n + 3) k : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 (n + 2) k : ℤ) + 2764800 * (hardinA235319Count 6 7 (n + 1) k : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ)) ∧\n    ((hardinA235319Count 6 7 n (k + 18) : ℤ) =\n      4 * (hardinA235319Count 6 7 n (k + 17) : ℤ) + 47 * (hardinA235319Count 6 7 n (k + 16) : ℤ) - 200 * (hardinA235319Count 6 7 n (k + 15) : ℤ)\n      - 901 * (hardinA235319Count 6 7 n (k + 14) : ℤ) + 4204 * (hardinA235319Count 6 7 n (k + 13) : ℤ) + 8957 * (hardinA235319Count 6 7 n (k + 12) : ℤ)\n      - 48440 * (hardinA235319Count 6 7 n (k + 11) : ℤ) - 47194 * (hardinA235319Count 6 7 n (k + 10) : ℤ) + 334096 * (hardinA235319Count 6 7 n (k + 9) : ℤ)\n      + 101948 * (hardinA235319Count 6 7 n (k + 8) : ℤ) - 1410080 * (hardinA235319Count 6 7 n (k + 7) : ℤ) + 170136 * (hardinA235319Count 6 7 n (k + 6) : ℤ)\n      + 3549696 * (hardinA235319Count 6 7 n (k + 5) : ℤ) - 1446912 * (hardinA235319Count 6 7 n (k + 4) : ℤ) - 4861440 * (hardinA235319Count 6 7 n (k + 3) : ℤ)\n      + 2954880 * (hardinA235319Count 6 7 n (k + 2) : ℤ) + 2764800 * (hardinA235319Count 6 7 n (k + 1) : ℤ) - 2073600 * (hardinA235319Count 6 7 n k : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "15bb634b7162e33f0d7eca11eada4d71bc4fc15a083a1bbca31af6f4604cc112"
+  },
+  "target_id": "proposition"
+}
