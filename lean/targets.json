@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132438-EBFE-hardin-a235319-common-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$, let $T(n,k)$ count the indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3,4,5,6\\}$ such that every contiguous $2\\times2$ block $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=7$.\n\nThe signed lag coefficients are\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{18})={}&(4,47,-200,-901,4204,8957,\\\\\n&-48440,-47194,334096,101948,-1410080,170136,\\\\\n&3549696,-1446912,-4861440,2954880,2764800,-2073600).\n\\end{aligned}\n$$\n\nProve that for every pair of positive integers $n,k$, both identities hold.\n\n$$\n\\begin{aligned}\nT(n+18,k)&=\\sum_{j=1}^{18} c_j T(n+18-j,k),\\\\\nT(n,k+18)&=\\sum_{j=1}^{18} c_j T(n,k+18-j).\n\\end{aligned}\n$$",
+          "title": "Hardin’s common order-18 recurrence conjecture for OEIS A235319",
+          "value": "The conjecture specifies a single signed recurrence for the entire table. Fixing either positive index, the first eighteen counts along the other index determine all subsequent counts."
+        },
+        "zh": {
+          "statement": "对正整数 $n,k$，令 $T(n,k)$ 为元素取自 $\\{0,1,2,3,4,5,6\\}$ 的带下标 $(n+1)\\times(k+1)$ 数组的个数，要求每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=7$。\n\n带符号的递推系数按滞后量排列如下。\n\n$$\n\\begin{aligned}\n(c_1,\\ldots,c_{18})={}&(4,47,-200,-901,4204,8957,\\\\\n&-48440,-47194,334096,101948,-1410080,170136,\\\\\n&3549696,-1446912,-4861440,2954880,2764800,-2073600).\n\\end{aligned}\n$$\n\n证明对任意一对正整数 $n,k$，下列两个等式同时成立。\n\n$$\n\\begin{aligned}\nT(n+18,k)&=\\sum_{j=1}^{18} c_j T(n+18-j,k),\\\\\nT(n,k+18)&=\\sum_{j=1}^{18} c_j T(n,k+18-j).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于 OEIS A235319 行列共用十八阶递推的猜想",
+          "value": "该猜想为整张计数表确定同一条带符号的递推。固定任一正下标后，沿另一方向的前十八项计数决定后续各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235319 (bibkey hardin2014a235319), revision #9 (June 18, 2022), %N at line 5, %F at lines 19 and 21, and %O at line 29. The opening FORMULA says “apparently all rows and columns satisfy the same order 18 recurrence”. The signed coefficients are in A235317, revision #7, %F at line 8.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the common recurrence as empirical in A235319 and the signed coefficient list for column 6 in A235317. The cited fixed TrureTuring theorem proves the full common recurrence in both directions for all positive indices. The earliest date of the conjectural wording is unverified. The entry is dated January 5, 2014, and revision #9 attests the wording on June 18, 2022.",
+        "revision": "3b336bc6b43e0847ecfcc4db9b836eb2cf328af5",
+        "sha256": "0e80899c45c67afecd00d4e9dcd998e30424adf1b0580a305393eecba50f91c6"
+      },
+      "state": "preparing",
+      "target_digest": "15bb634b7162e33f0d7eca11eada4d71bc4fc15a083a1bbca31af6f4604cc112"
+    }
+  }
 }
